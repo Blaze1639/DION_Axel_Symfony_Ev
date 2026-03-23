@@ -3,12 +3,15 @@
 {% block title %}Créer une annonce{% endblock %}
 
 {% block body %}
+
 <h1>Créer une annonce</h1>
 
 {{ form_start(form) }}
     {{ form_row(form.title) }}
     {{ form_row(form.description) }}
+    {{ form_row(form.image) }}
 
     <button type="submit">Créer</button>
 {{ form_end(form) }}
+
 {% endblock %}

@@ -55,6 +55,9 @@ h1 {
         <div class="annonce">
             <h2>{{ annonce.title }}</h2>
             <p>{{ annonce.description }}</p>
+            {% if annonce.image %}
+                <img src="{{ annonce.image }}" style="max-width:200px;">
+            {% endif %}
             <div class="date">
                 Publié le {{ annonce.createdAt|date('d/m/Y à H:i') }}
             </div>

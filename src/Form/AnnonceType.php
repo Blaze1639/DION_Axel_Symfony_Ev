@@ -14,6 +14,7 @@ class AnnonceType extends AbstractType
         $builder
             ->add('title')
             ->add('description')
+            ->add('image')
             ->add('createdAt', null, [
                 'widget' => 'single_text',
             ])
