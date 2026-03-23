@@ -8,6 +8,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class ProfilController extends AbstractController
 {
+    // Page de profil
     #[Route('/profil', name: 'app_profil')]
     public function index(): Response
     {

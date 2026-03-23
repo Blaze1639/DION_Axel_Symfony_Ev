@@ -12,11 +12,14 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class AnnonceController extends AbstractController
 {
+
+    // Création d'une annonce
     #[Route('/annonce/new', name: 'app_annonce_new')]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $this->denyAccessUnlessGranted('ROLE_USER');
 
+        // Création d'une nouvelle annonce et d'un formulaire
         $annonce = new Annonce();
         $form = $this->createForm(AnnonceType::class, $annonce);
         $form->handleRequest($request);
@@ -35,6 +38,7 @@ class AnnonceController extends AbstractController
         ]);
     }
 
+    // Affichage de la liste des annonces
     #[Route('/annonces', name: 'app_annonces')]
     public function index(EntityManagerInterface $entityManager): Response
     {
