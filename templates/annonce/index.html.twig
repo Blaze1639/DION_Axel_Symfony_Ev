@@ -1,0 +1,68 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Annonces{% endblock %}
+
+{% block body %}
+
+<style>
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    text-align: center;
+}
+
+.btn {
+    display: inline-block;
+    margin: 20px 0;
+    padding: 10px 15px;
+    background: #007BFF;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    
+}
+
+.annonce {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background: #f9f9f9;
+    max-width: 200px;
+}
+
+.annonce h2 {
+    margin: 0 0 10px 0;
+}
+
+.date {
+    font-size: 12px;
+    color: gray;
+}
+</style>
+
+<div class="container">
+
+    <h1>Liste des annonces</h1>
+
+    <a href="/annonce/new" class="btn"> Créer une annonce</a>
+
+    {% for annonce in annonces %}
+        <div class="annonce">
+            <h2>{{ annonce.title }}</h2>
+            <p>{{ annonce.description }}</p>
+            <div class="date">
+                Publié le {{ annonce.createdAt|date('d/m/Y à H:i') }}
+            </div>
+        </div>
+    {% else %}
+        <p>Aucune annonce pour le moment.</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

@@ -11,7 +11,33 @@
             {% block importmap %}{{ importmap('app') }}{% endblock %}
         {% endblock %}
     </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
+<body>
+
+    <nav style="background:#333; padding:10px;">
+        <a href="/home" style="color:white; margin-right:10px;">Accueil</a>
+
+        {% if app.user %}
+            <a href="/profil" style="color:white; margin-right:10px;">Profil</a>
+
+            {% if 'ROLE_ADMIN' in app.user.roles %}
+                <a href="/admin" style="color:white; margin-right:10px;">Admin</a>
+            {% endif %}
+
+            <a href="/annonces" style="color:white; margin-right:10px;">Annonces</a>
+
+            <span style="color:white; margin-right:10px;">
+                {{ app.user.email }}
+            </span>
+
+            <a href="/logout" style="color:red;">Déconnexion</a>
+        {% else %}
+            <a href="/login" style="color:white; margin-right:10px;">Connexion</a>
+            <a href="/register" style="color:white;">Inscription</a>
+        {% endif %}
+    </nav>
+
+    <hr>
+
+    {% block body %}{% endblock %}
+</body>
 </html>

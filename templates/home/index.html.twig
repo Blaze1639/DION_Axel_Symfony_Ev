@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+
+<div style="max-width:800px; margin:50px auto; text-align:center; font-family:sans-serif;">
+    
+    <h1>Bienvenue sur mon projet Symfony 🚀</h1>
+    
+    <p>
+        Voici mon projet d’évaluation réalisé avec Symfony.
+    </p>
+
+    {% if app.user %}
+        <p>Profil : {{ app.user.email }}</p>
+        <p>Rôle : {{ app.user.roles[0] }}</p>
+    {% endif %}
+
+
+</div>
+
+{% endblock %}
